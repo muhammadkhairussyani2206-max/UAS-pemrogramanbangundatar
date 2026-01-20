@@ -1,0 +1,74 @@
+import math
+
+def persegi():
+    sisi = float(input("Masukkan sisi persegi: "))
+    keliling = 4 * sisi
+    luas = sisi * sisi
+    return keliling, luas
+
+def persegi_panjang():
+    p = float(input("Masukkan panjang: "))
+    l = float(input("Masukkan lebar: "))
+    keliling = 2 * (p + l)
+    luas = p * l
+    return keliling, luas
+
+def segitiga():
+    a = float(input("Masukkan sisi alas: "))
+    t = float(input("Masukkan tinggi: "))
+    s1 = float(input("Masukkan sisi miring 1: "))
+    s2 = float(input("Masukkan sisi miring 2: "))
+    keliling = a + s1 + s2
+    luas = 0.5 * a * t
+    return keliling, luas
+
+def belah_ketupat():
+    d1 = float(input("Masukkan diagonal 1: "))
+    d2 = float(input("Masukkan diagonal 2: "))
+    sisi = float(input("masukkan sisi belah_ketupat: ")) 
+    keliling = sisi + sisi + sisi + sisi
+    luas = 0.5 * d1 * d2 
+    return keliling, luas
+
+def lingkaran():
+    r = float(input("Masukkan jari-jari: "))
+    keliling = 2 * math.pi * r
+    luas = math.pi * r * r
+    return keliling, luas
+
+print("=== APLIKASI BANGUN DATAR ===")
+nama = input("Masukkan Nama Anda: ")
+print(f"Halo selamat datang, {nama}")
+
+bangun_datar = ["Persegi","Persegi Panjang","Segitiga","belah_ketupat","lingkaran",]
+
+ulang = "ya"
+
+while ulang.lower() == "ya":
+    print("\nDaftar Bangun Datar:")
+    for i in range(len(bangun_datar)):
+        print(f"{i+1}. {bangun_datar[i]}")
+
+    pilihan = int(input("Pilih bangun datar (1-5): "))
+
+    if pilihan == 1:
+        k, l = persegi()
+    elif pilihan == 2:
+        k, l = persegi_panjang()
+    elif pilihan == 3:
+        k, l = segitiga()
+    elif pilihan == 4:
+        k, l = belah_ketupat()
+    elif pilihan == 5:
+        k, l = lingkaran()
+    else:
+        print("Pilihan tidak valid!")
+        continue
+
+    print(f"Keliling = {k}")
+    print(f"Luas     = {l}")
+
+    ulang = input("\ningin menghitung lagi? (ya/tidak): ")
+
+print("\nTerima kasih telah menggunakan aplikasi.")
+print("Program selesai.")
